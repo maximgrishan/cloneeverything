@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "CloneEverything — Клонирование секций и элементов",
+  "short_name": "CloneEverything",
+  "version": "1.0.0",
+  "description": "Выбирайте любую секцию или элемент на любом сайте, смотрите изолированное превью, копируйте чистый HTML/CSS код и сохраняйте в библиотеку.",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "unlimitedStorage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "CloneEverything — Открыть панель клонирования",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "commands": {
+    "start-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+C",
+        "mac": "Alt+Shift+C"
+      },
+      "description": "Запустить режим выбора элемента на странице"
+    }
+  }
+}
